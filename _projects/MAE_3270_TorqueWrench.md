@@ -34,13 +34,19 @@ After checking the baseline model and ensuring that the Ansys setup lined up wit
 
 ![Final Design (2)]({{ "/assets/images/final_cad_2.png" | relative_url }}){: .inline-image-r}
 
-I chose dimensions L = , h = , b = . 
+After much iteration, I chose dimensions L = 18 in, h = 0.60 in, b = 0.34 in. 
 
 I ended up choosing Aluminium 7055 for its combination of low cost, machinability, and favorable mechanical properties. I chose to analyse to yield strength over tensile strength because aluminium is a ductile metal. For my analysis, I took the lower bound of yield strength, fracture toughness, and fatigue strength and the upper bound of Young's modulus to be as conservative as possible. This gave a Young's modulus of E = 10.3 msi, a fracture toughness of $K_{IC}$ = 24 ksi-in^0.5, a fatigue strength of 50.2 ksi after 10^5 cycles, and a yield strength of 78.5 ksi. It has a machining speed of 210 sfm, making it easier to machine than other materials with comparable yield strength to Young's modulus and fracture toughness to Young's modulus ratios, which were the ratios that needed to be maximised in order to get high deflection without yield. It also has a reasonable price of $2.93/lb, putting the cost of material for one wrench at $1.13. Finally, the material is both recyclable and excellent at resisting fresh water. 
 
-I used pretty much the exact same FEM setup as with the baseline model but with an adjusted load of 33.33 lbf. 
+I used pretty much the exact same FEM setup as with the baseline model but with an adjusted load of 33.33 lbf ($\frac{600 \ \text{lbf-in}}{18 \ \text{in}} = 33.33 \ \text{lbf}$). 
 
-[insert adjusted ansys and adjusted values and final values for everything]
+![Final Design FEM Setup]({{ "/assets/images/final_setup.png" | relative_url }}){: .inline-image-r}
+
+After running the FEM, I got a deflection of 1.17 in and a maximum normal stress of 29.07 ksi (along the path of the beam). These numbers varied similarly to the baseline from the hand calculated values; the deflection was slightly higher while the maximum normal stress was slightly lower. Thus, it still passes all 4 criterion. 
+
+![Final Design Stress Contour Map]({{ "/assets/images/contour_final.png" | relative_url }}){: .inline-image-r}
+
+![Final Design Stress Along Path]({{ "/assets/images/max normal in beam_final.png" | relative_url }}){: .inline-image-r}
 
 If I were actually designing this for sale, some other factors I would consider are ergonomics and labor cost. I would try and design the torque wrench to be comfortable to hold; the current design has very sharp edges and would not be comfortable to apply a 600 lbf-in torque to. In addition, I would make sure the final design geometry was also relatively easy to manufacture to reduce labor costs associated with manufacturing. 
 
