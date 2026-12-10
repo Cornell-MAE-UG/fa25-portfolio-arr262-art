@@ -10,9 +10,9 @@ The first part of the assignment consisted of performing both hand and FEM analy
 
 ![Baseline Design]({{ "/assets/images/baseline.png" | relative_url }}){: .inline-image-r}
 
-The hand calculations gave a maximum normal stress of $$\sigma_n = 35.56 \ \text{ksi}$$ and a load point deflection of $$0.421 \ \text{in}$$. 
+The hand calculations gave a maximum normal stress of 35.56 ksi and a load point deflection of 0.421 in. 
 
-The FEM was set up using a 0 displacement boundary condition on the top 0.4 in of the wrench handle and a 37.5 lbf force applied as a shear on the back end of the handle ($$\frac{600 \ \text{lbf-in}}{16 \ \text{in}} = 37.5 \ \text{lbf}$$).
+The FEM was set up using a 0 displacement boundary condition on the top 0.4 in of the wrench handle and a 37.5 lbf force applied as a shear on the back end of the handle (600 lbf-in/16 in = 37.5 lbf).
 
 ![Ansys Baseline Setup]({{ "/assets/images/baseline_setup.png" | relative_url }}){: .inline-image-r}
 
@@ -36,9 +36,9 @@ After checking the baseline model and ensuring that the Ansys setup lined up wit
 
 After much iteration, I chose dimensions L = 18 in, h = 0.60 in, b = 0.34 in. 
 
-I ended up choosing Aluminium 7055 for its combination of low cost, machinability, and favorable mechanical properties. I chose to analyse to yield strength over tensile strength because aluminium is a ductile metal. For my analysis, I took the lower bound of yield strength, fracture toughness, and fatigue strength and the upper bound of Young's modulus from Granta to be as conservative as possible. This gave a Young's modulus of E = 10.3 msi, a fracture toughness of $$K_{IC}$$ = 24 ksi-in^0.5, a fatigue strength of 50.2 ksi after 10^5 cycles, and a yield strength of 78.5 ksi. It has a machining speed of 210 sfm, making it easier to machine than other materials with comparable yield strength to Young's modulus and fracture toughness to Young's modulus ratios, which were the ratios that needed to be maximised in order to get high deflection without yield. It also has a reasonable price of $2.93/lb, putting the cost of material for one wrench at $1.13. Finally, the material is both recyclable and excellent at resisting fresh water. 
+I ended up choosing Aluminium 7055 for its combination of low cost, machinability, and favorable mechanical properties. I chose to analyse to yield strength over tensile strength because aluminium is a ductile metal. For my analysis, I took the lower bound of yield strength, fracture toughness, and fatigue strength and the upper bound of Young's modulus from Granta to be as conservative as possible. This gave a Young's modulus of E = 10.3 msi, a fracture toughness of K_IC = 24 ksi-in^0.5, a fatigue strength of 50.2 ksi after 10^5 cycles, and a yield strength of 78.5 ksi. It has a machining speed of 210 sfm, making it easier to machine than other materials with comparable yield strength to Young's modulus and fracture toughness to Young's modulus ratios, which were the ratios that needed to be maximised in order to get high deflection without yield. It also has a reasonable price of $2.93/lb, putting the cost of material for one wrench at $1.13. Finally, the material is both recyclable and excellent at resisting fresh water. 
 
-I used pretty much the exact same FEM setup as with the baseline model but with an adjusted load of 33.33 lbf ($$\frac{600 \ \text{lbf-in}}{18 \ \text{in}} = 33.33 \ \text{lbf}$$). 
+I used pretty much the exact same FEM setup as with the baseline model but with an adjusted load of 33.33 lbf (600 lbf-in/18 in = 33.33 lbf). 
 
 ![Final Design FEM Setup]({{ "/assets/images/final_setup.png" | relative_url }}){: .inline-image-r}
 
