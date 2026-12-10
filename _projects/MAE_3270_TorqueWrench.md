@@ -3,16 +3,16 @@ layout: project
 title: MAE 3270 Torque Wrench
 description: Final HW Assignment for MAE 3270, made first pass design of torque wrench
 technologies: Ansys, Granta, Autodesk Fusion
-image: "/assets/images/kirby.png"
+image: "/assets/images/mesh_final.png"
 ---
 
-The first part of the assignment consisted of performing both hand and FEM analysis on a provided baseline design. The baseline used M42 Steel and had dimensions of L = 16 in, h = 0.45 in, and b = 0.5 in per the figure below.
+The first part of the assignment consisted of performing both hand and FEM analysis on a provided baseline design. The baseline used M42 steel and had dimensions of L = 16 in, h = 0.45 in, and b = 0.5 in per the figure below.
 
 ![Baseline Design]({{ "/assets/images/baseline.png" | relative_url }}){: .inline-image-r}
 
-The hand calculations gave a maximum normal stress of $\sigma_n = 35.56 \ \text{ksi}$ and a load point deflection of $0.421 \ \text{in}$. 
+The hand calculations gave a maximum normal stress of $$\sigma_n = 35.56 \ \text{ksi}$$ and a load point deflection of $$0.421 \ \text{in}$$. 
 
-The FEM was set up using a 0 displacement boundary condition on the top 0.4 in of the wrench handle and a 37.5 lbf force applied as a shear on the back end of the handle ($\frac{600 \ \text{lbf-in}}{16 \ \text{in}} = 37.5 \ \text{lbf}$).
+The FEM was set up using a 0 displacement boundary condition on the top 0.4 in of the wrench handle and a 37.5 lbf force applied as a shear on the back end of the handle ($$\frac{600 \ \text{lbf-in}}{16 \ \text{in}} = 37.5 \ \text{lbf}$$).
 
 ![Ansys Baseline Setup]({{ "/assets/images/baseline_setup.png" | relative_url }}){: .inline-image-r}
 
@@ -20,7 +20,7 @@ Here are the results for max normal stress and deflection from the Ansys:
 
 ![Baseline Deflection]({{ "/assets/images/deformation baseline.png" | relative_url }}){: .inline-image-r}
 
-![Baseline Max Normal]({{ "/assets/images/max normal in baseline.png" | relative_url }}){: .inline-image-r}
+![Baseline Max Normal]({{ "/assets/images/max normal in beam baseline.png" | relative_url }}){: .inline-image-r}
 
 As you can see, I took the maximum normal stress from a path along the edge of the beam. This was done to avoid the stress concentration near the drive, which we were not focusing on for this assignment. The maximum normal stress was 34.32 ksi, and the deflection was 0.467 in.
 
@@ -36,9 +36,9 @@ After checking the baseline model and ensuring that the Ansys setup lined up wit
 
 After much iteration, I chose dimensions L = 18 in, h = 0.60 in, b = 0.34 in. 
 
-I ended up choosing Aluminium 7055 for its combination of low cost, machinability, and favorable mechanical properties. I chose to analyse to yield strength over tensile strength because aluminium is a ductile metal. For my analysis, I took the lower bound of yield strength, fracture toughness, and fatigue strength and the upper bound of Young's modulus to be as conservative as possible. This gave a Young's modulus of E = 10.3 msi, a fracture toughness of $K_{IC}$ = 24 ksi-in^0.5, a fatigue strength of 50.2 ksi after 10^5 cycles, and a yield strength of 78.5 ksi. It has a machining speed of 210 sfm, making it easier to machine than other materials with comparable yield strength to Young's modulus and fracture toughness to Young's modulus ratios, which were the ratios that needed to be maximised in order to get high deflection without yield. It also has a reasonable price of $2.93/lb, putting the cost of material for one wrench at $1.13. Finally, the material is both recyclable and excellent at resisting fresh water. 
+I ended up choosing Aluminium 7055 for its combination of low cost, machinability, and favorable mechanical properties. I chose to analyse to yield strength over tensile strength because aluminium is a ductile metal. For my analysis, I took the lower bound of yield strength, fracture toughness, and fatigue strength and the upper bound of Young's modulus from Granta to be as conservative as possible. This gave a Young's modulus of E = 10.3 msi, a fracture toughness of $$K_{IC}$$ = 24 ksi-in^0.5, a fatigue strength of 50.2 ksi after 10^5 cycles, and a yield strength of 78.5 ksi. It has a machining speed of 210 sfm, making it easier to machine than other materials with comparable yield strength to Young's modulus and fracture toughness to Young's modulus ratios, which were the ratios that needed to be maximised in order to get high deflection without yield. It also has a reasonable price of $2.93/lb, putting the cost of material for one wrench at $1.13. Finally, the material is both recyclable and excellent at resisting fresh water. 
 
-I used pretty much the exact same FEM setup as with the baseline model but with an adjusted load of 33.33 lbf ($\frac{600 \ \text{lbf-in}}{18 \ \text{in}} = 33.33 \ \text{lbf}$). 
+I used pretty much the exact same FEM setup as with the baseline model but with an adjusted load of 33.33 lbf ($$\frac{600 \ \text{lbf-in}}{18 \ \text{in}} = 33.33 \ \text{lbf}$$). 
 
 ![Final Design FEM Setup]({{ "/assets/images/final_setup.png" | relative_url }}){: .inline-image-r}
 
@@ -46,7 +46,7 @@ After running the FEM, I got a deflection of 1.17 in and a maximum normal stress
 
 ![Final Design Stress Contour Map]({{ "/assets/images/contour_final.png" | relative_url }}){: .inline-image-r}
 
-![Final Design Stress Along Path]({{ "/assets/images/max normal in beam_final.png" | relative_url }}){: .inline-image-r}
+![Final Design Stress Along Path]({{ "/assets/images/max normal in beam final.png" | relative_url }}){: .inline-image-r}
 
 If I were actually designing this for sale, some other factors I would consider are ergonomics and labor cost. I would try and design the torque wrench to be comfortable to hold; the current design has very sharp edges and would not be comfortable to apply a 600 lbf-in torque to. In addition, I would make sure the final design geometry was also relatively easy to manufacture to reduce labor costs associated with manufacturing. 
 
